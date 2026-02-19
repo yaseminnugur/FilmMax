@@ -1,0 +1,31 @@
+@model List<FilmMax.Models.Film>
+
+@{
+    ViewData["Title"] = "Favori Filmler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>❤️ Favori Filmler</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var film in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <img src="@film.AfişUrl" class="card-img-top" alt="@film.Baslik">
+                <div class="card-body">
+                    <h5 class="card-title">@film.Baslik</h5>
+                    <p class="card-text">@film.Aciklama</p>
+                    <p class="card-text"><strong>Kategori:</strong> @film.Kategori</p>
+                    <form asp-controller="Favorite" asp-action="Remove" method="post">
+                        <input type="hidden" name="filmId" value="@film.Id" />
+                        <button type="submit" class="btn btn-outline-secondary w-100">
+                            ❌ Favoriden Çıkar
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>

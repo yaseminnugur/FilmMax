@@ -1,0 +1,40 @@
+@model List<FilmMax.Models.Film>
+
+@{
+    ViewData["Title"] = "Puan Ver";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mb-4">🎯 Filmlere Puan Ver</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var film in Model)
+    {
+        <div class="col">
+            <div class="card h-100 text-dark">
+                <img src="@film.AfişUrl" class="card-img-top" alt="@film.Baslik">
+                <div class="card-body">
+                    <h5 class="card-title">@film.Baslik</h5>
+                    <p class="card-text">@film.Aciklama</p>
+                    <p class="card-text"><strong>Mevcut Puan:</strong> @film.OrtalamaPuan.ToString("0.0")</p>
+                    <p class="card-text"><strong>Oylayan Sayısı:</strong> @film.OySayisi</p>
+
+                    <form asp-controller="Puanla" asp-action="Vote" method="post">
+                        <input type="hidden" name="filmId" value="@film.Id" />
+                        <div class="input-group mb-2">
+                            <label class="input-group-text" for="puan-@film.Id">Puan</label>
+                            <select class="form-select" id="puan-@film.Id" name="puan">
+                                <option value="1">1 ⭐</option>
+                                <option value="2">2 ⭐⭐</option>
+                                <option value="3">3 ⭐⭐⭐</option>
+                                <option value="4">4 ⭐⭐⭐⭐</option>
+                                <option value="5">5 ⭐⭐⭐⭐⭐</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Oy Ver</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

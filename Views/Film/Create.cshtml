@@ -1,0 +1,44 @@
+@model FilmMax.Models.Film
+
+@{
+    ViewData["Title"] = "Film Ekle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mb-4">📥 Yeni Film Ekle</h2>
+
+<div class="container px-4">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Baslik" class="form-label">Başlık</label>
+            <input asp-for="Baslik" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="form-label">Açıklama</label>
+            <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Kategori" class="form-label">Kategori</label>
+            <input asp-for="Kategori" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="YayinTarihi" class="form-label">Yayın Tarihi</label>
+            <input asp-for="YayinTarihi" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AfişUrl" class="form-label">Afiş URL</label>
+            <input asp-for="AfişUrl" class="form-control" />
+            <span asp-validation-for="AfişUrl" class="text-danger"></span>
+        </div>
+
+
+        <button type="submit" class="btn btn-success w-100">✅ Filmi Kaydet</button>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

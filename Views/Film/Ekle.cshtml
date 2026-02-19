@@ -1,0 +1,37 @@
+@model FilmMax.Models.Film
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Film Ekle";
+}
+
+<h2 class="text-center mb-4">🎬 Yeni Film Ekle</h2>
+
+<form asp-action="Ekle" method="post" class="mx-auto" style="max-width: 500px;">
+    <div class="mb-3">
+        <label class="form-label">Başlık</label>
+        <input asp-for="Baslik" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Açıklama</label>
+        <textarea asp-for="Aciklama" class="form-control" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Afiş URL</label>
+        <input asp-for="AfişUrl" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Yayın Tarihi</label>
+        <input asp-for="YayinTarihi" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <input asp-for="Kategori" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">✅ Ekle</button>
+</form>
